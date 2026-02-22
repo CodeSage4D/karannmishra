@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Cursor from "@/components/Cursor";
 import NeuralBackground from "@/components/NeuralBackground";
+import NavBar from "@/components/NavBar";
+import VisitorTracker from "@/components/VisitorTracker";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -19,8 +21,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body className={`${inter.variable} antialiased selection:bg-cyan-500/30 font-sans tracking-wide leading-relaxed`}>
+        <VisitorTracker />
         <Cursor />
         <NeuralBackground />
+        <NavBar />
         <main className="relative z-10 w-full overflow-hidden">
           {children}
         </main>
